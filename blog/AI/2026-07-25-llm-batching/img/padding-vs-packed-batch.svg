@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941" role="img" aria-labelledby="ppTitle ppDesc">
+  <title id="ppTitle">길이가 다른 입력을 Padding Batch와 Packed Batch로 구성하는 비교</title>
+  <desc id="ppDesc">길이 4, 2, 3인 세 입력을 가장 긴 길이에 맞춰 패딩하는 방식과 실제 토큰 9개만 연속으로 모으고 메타데이터로 경계를 유지하는 방식을 비교합니다.</desc>
+  <rect width="1672" height="941" fill="#F7F9FC"/><rect width="1672" height="14" fill="#E24A4A"/>
+  <g font-family="Pretendard, 'Noto Sans KR', Arial, sans-serif" fill="#15233D">
+    <text x="82" y="88" font-size="49" font-weight="800">길이가 다른 Sequence는 Padding하거나, 필요한 위치만 모읍니다</text>
+    <text x="82" y="133" font-size="24" fill="#56647A">입력 A=4, B=2, C=3 토큰을 같은 Batch로 만드는 두 가지 개념도입니다</text>
+
+    <rect x="68" y="184" width="744" height="590" rx="16" fill="#FFFFFF" stroke="#E6CDD0" stroke-width="2"/><rect x="68" y="184" width="744" height="10" rx="5" fill="#E24A4A"/>
+    <text x="106" y="239" font-size="30" font-weight="800">Padding 방식</text><text x="106" y="276" font-size="21" fill="#66758B">가장 긴 길이 4에 맞춰 3 × 4 격자를 만듭니다</text>
+    <text x="142" y="345" font-size="23" font-weight="800" fill="#2F6FED">A</text>
+    <text x="142" y="440" font-size="23" font-weight="800" fill="#138A78">B</text>
+    <text x="142" y="535" font-size="23" font-weight="800" fill="#D66C1F">C</text>
+    <g>
+      <g fill="#2F6FED"><rect x="190" y="305" width="108" height="64" rx="9"/><rect x="312" y="305" width="108" height="64" rx="9"/><rect x="434" y="305" width="108" height="64" rx="9"/><rect x="556" y="305" width="108" height="64" rx="9"/></g>
+      <g fill="#138A78"><rect x="190" y="400" width="108" height="64" rx="9"/><rect x="312" y="400" width="108" height="64" rx="9"/></g><g fill="#E1E6EE"><rect x="434" y="400" width="108" height="64" rx="9"/><rect x="556" y="400" width="108" height="64" rx="9"/></g>
+      <g fill="#F08A3C"><rect x="190" y="495" width="108" height="64" rx="9"/><rect x="312" y="495" width="108" height="64" rx="9"/><rect x="434" y="495" width="108" height="64" rx="9"/></g><rect x="556" y="495" width="108" height="64" rx="9" fill="#E1E6EE"/>
+    </g>
+    <text x="488" y="439" text-anchor="middle" font-size="18" fill="#7E899A">PAD</text><text x="610" y="439" text-anchor="middle" font-size="18" fill="#7E899A">PAD</text><text x="610" y="534" text-anchor="middle" font-size="18" fill="#7E899A">PAD</text>
+
+    <rect x="106" y="609" width="668" height="119" rx="12" fill="#FFF0F1"/>
+    <text x="140" y="651" font-size="22" font-weight="800" fill="#C23B42">Attention Mask</text>
+    <text x="140" y="691" font-size="20">실제 토큰 9칸 · Padding 3칸 · 전체 모양 [3, 4]</text>
+    <text x="691" y="651" text-anchor="end" font-size="19" fill="#66758B">Padding 위치는 보지 않게 가림</text>
+
+    <text x="836" y="490" text-anchor="middle" font-size="40" font-weight="800" fill="#8492A8">vs</text>
+
+    <rect x="860" y="184" width="744" height="590" rx="16" fill="#FFFFFF" stroke="#C9D9F8" stroke-width="2"/><rect x="860" y="184" width="744" height="10" rx="5" fill="#2F6FED"/>
+    <text x="898" y="239" font-size="30" font-weight="800">Packed 방식</text><text x="898" y="276" font-size="21" fill="#66758B">실제 토큰 위치만 한 줄로 모으고 경계를 따로 기록합니다</text>
+
+    <text x="898" y="342" font-size="22" font-weight="800">연속 Token Buffer · 9칸</text>
+    <g fill="#2F6FED"><rect x="898" y="366" width="67" height="82" rx="8"/><rect x="975" y="366" width="67" height="82" rx="8"/><rect x="1052" y="366" width="67" height="82" rx="8"/><rect x="1129" y="366" width="67" height="82" rx="8"/></g>
+    <g fill="#138A78"><rect x="1210" y="366" width="67" height="82" rx="8"/><rect x="1287" y="366" width="67" height="82" rx="8"/></g>
+    <g fill="#F08A3C"><rect x="1368" y="366" width="58" height="82" rx="8"/><rect x="1436" y="366" width="58" height="82" rx="8"/><rect x="1504" y="366" width="58" height="82" rx="8"/></g>
+    <text x="1047" y="479" text-anchor="middle" font-size="20" font-weight="800" fill="#2F6FED">A · 4</text><text x="1282" y="479" text-anchor="middle" font-size="20" font-weight="800" fill="#138A78">B · 2</text><text x="1465" y="479" text-anchor="middle" font-size="20" font-weight="800" fill="#D66C1F">C · 3</text>
+
+    <rect x="898" y="525" width="668" height="203" rx="12" fill="#EDF4FF"/>
+    <text x="932" y="567" font-size="22" font-weight="800" fill="#2F6FED">Sequence Metadata</text>
+    <rect x="932" y="593" width="186" height="79" rx="10" fill="#FFFFFF"/><text x="1025" y="625" text-anchor="middle" font-size="20" font-weight="800" fill="#2F6FED">A</text><text x="1025" y="654" text-anchor="middle" font-size="18" fill="#56647A">시작 0 · 길이 4</text>
+    <rect x="1136" y="593" width="186" height="79" rx="10" fill="#FFFFFF"/><text x="1229" y="625" text-anchor="middle" font-size="20" font-weight="800" fill="#138A78">B</text><text x="1229" y="654" text-anchor="middle" font-size="18" fill="#56647A">시작 4 · 길이 2</text>
+    <rect x="1340" y="593" width="186" height="79" rx="10" fill="#FFFFFF"/><text x="1433" y="625" text-anchor="middle" font-size="20" font-weight="800" fill="#D66C1F">C</text><text x="1433" y="654" text-anchor="middle" font-size="18" fill="#56647A">시작 6 · 길이 3</text>
+    <text x="1232" y="708" text-anchor="middle" font-size="19" fill="#56647A">Padding 없이도 요청별 Attention 경계를 유지</text>
+
+    <rect x="68" y="810" width="1536" height="88" rx="15" fill="#15233D"/>
+    <text x="836" y="846" text-anchor="middle" font-size="22" font-weight="800" fill="#FFFFFF">Packed가 항상 같은 형태인 것은 아닙니다</text><text x="836" y="877" text-anchor="middle" font-size="19" fill="#AFC0D8">Attention Backend와 Kernel에 따라 실제 배치, Mask와 Metadata 형식은 달라집니다</text>
+  </g>
+</svg>

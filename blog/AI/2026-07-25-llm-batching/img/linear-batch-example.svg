@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941" role="img" aria-labelledby="lbTitle lbDesc">
+  <title id="lbTitle">Hidden Size 4인 세 토큰 위치를 하나의 Linear 연산으로 계산하는 예시</title>
+  <desc id="lbDesc">A, B, C의 숫자 네 개짜리 Hidden Vector를 세 행으로 모아 같은 가중치 행렬을 곱하고 출력 세 행을 만드는 과정을 보여 줍니다.</desc>
+  <rect width="1672" height="941" fill="#F7F9FC"/><rect width="1672" height="14" fill="#E24A4A"/>
+  <g font-family="Pretendard, 'Noto Sans KR', Arial, sans-serif" fill="#15233D">
+    <text x="82" y="88" font-size="49" font-weight="800">토큰 위치를 행으로 쌓아 같은 Linear 연산을 적용합니다</text>
+    <text x="82" y="133" font-size="24" fill="#56647A">실제 모델보다 작은 Hidden Size 4, 출력 너비 3의 숫자 예시입니다</text>
+
+    <rect x="68" y="188" width="400" height="545" rx="16" fill="#FFFFFF" stroke="#D9E0EA" stroke-width="2"/>
+    <rect x="68" y="188" width="400" height="10" rx="5" fill="#2F6FED"/>
+    <text x="102" y="242" font-size="28" font-weight="800">1. 토큰 위치별 Hidden Vector</text>
+    <text x="102" y="278" font-size="20" fill="#66758B">각 위치를 숫자 4개로 표현</text>
+
+    <rect x="102" y="322" width="332" height="91" rx="12" fill="#EDF4FF"/>
+    <circle cx="139" cy="367" r="24" fill="#2F6FED"/><text x="139" y="375" text-anchor="middle" font-size="22" font-weight="800" fill="#FFFFFF">A</text>
+    <text x="185" y="375" font-size="24" font-weight="700">[ 1, 0, 2, 1 ]</text>
+    <rect x="102" y="439" width="332" height="91" rx="12" fill="#EAFBF7"/>
+    <circle cx="139" cy="484" r="24" fill="#138A78"/><text x="139" y="492" text-anchor="middle" font-size="22" font-weight="800" fill="#FFFFFF">B</text>
+    <text x="185" y="492" font-size="24" font-weight="700">[ 0, 1, 1, 2 ]</text>
+    <rect x="102" y="556" width="332" height="91" rx="12" fill="#FFF5E9"/>
+    <circle cx="139" cy="601" r="24" fill="#F08A3C"/><text x="139" y="609" text-anchor="middle" font-size="22" font-weight="800" fill="#FFFFFF">C</text>
+    <text x="185" y="609" font-size="24" font-weight="700">[ 2, 1, 0, 1 ]</text>
+    <text x="268" y="692" text-anchor="middle" font-size="20" fill="#56647A">Hidden Size H = 4</text>
+
+    <path d="M486 461H535" stroke="#8492A8" stroke-width="5" marker-end="url(#lbArrow)"/>
+    <rect x="553" y="188" width="476" height="545" rx="16" fill="#FFFFFF" stroke="#C9D9F8" stroke-width="2"/>
+    <rect x="553" y="188" width="476" height="10" rx="5" fill="#2F6FED"/>
+    <text x="587" y="242" font-size="28" font-weight="800">2. Batch 입력 X<tspan baseline-shift="sub" font-size="18">batch</tspan></text>
+    <text x="587" y="278" font-size="20" fill="#66758B">세 행을 한 Tensor로 묶음 · [N=3, H=4]</text>
+
+    <text x="601" y="361" font-size="23" font-weight="800" fill="#2F6FED">A</text><text x="650" y="361" font-size="28">[ 1   0   2   1 ]</text>
+    <text x="601" y="438" font-size="23" font-weight="800" fill="#138A78">B</text><text x="650" y="438" font-size="28">[ 0   1   1   2 ]</text>
+    <text x="601" y="515" font-size="23" font-weight="800" fill="#D66C1F">C</text><text x="650" y="515" font-size="28">[ 2   1   0   1 ]</text>
+
+    <rect x="587" y="573" width="408" height="102" rx="12" fill="#EDF4FF"/>
+    <text x="791" y="614" text-anchor="middle" font-size="22" font-weight="800" fill="#2F6FED">행 하나 = 토큰 위치 하나</text>
+    <text x="791" y="650" text-anchor="middle" font-size="19" fill="#56647A">요청 경계는 Metadata로 유지</text>
+
+    <path d="M1047 461H1096" stroke="#8492A8" stroke-width="5" marker-end="url(#lbArrow)"/>
+    <rect x="1114" y="188" width="490" height="545" rx="16" fill="#FFFFFF" stroke="#F0D6BF" stroke-width="2"/>
+    <rect x="1114" y="188" width="490" height="10" rx="5" fill="#F08A3C"/>
+    <text x="1148" y="242" font-size="28" font-weight="800">3. 같은 가중치 W를 곱함</text>
+    <text x="1148" y="278" font-size="20" fill="#66758B">W [4, 3] · 출력 Y [3, 3]</text>
+
+    <rect x="1148" y="318" width="180" height="235" rx="12" fill="#FFF5E9"/>
+    <text x="1238" y="355" text-anchor="middle" font-size="22" font-weight="800" fill="#D66C1F">W</text>
+    <text x="1238" y="399" text-anchor="middle" font-size="23">1  0  1</text><text x="1238" y="438" text-anchor="middle" font-size="23">0  1  1</text><text x="1238" y="477" text-anchor="middle" font-size="23">1  1  0</text><text x="1238" y="516" text-anchor="middle" font-size="23">0  1  0</text>
+    <text x="1362" y="448" text-anchor="middle" font-size="34" font-weight="800">=</text>
+    <rect x="1400" y="318" width="170" height="235" rx="12" fill="#EAFBF7"/>
+    <text x="1485" y="355" text-anchor="middle" font-size="22" font-weight="800" fill="#138A78">Y</text>
+    <text x="1485" y="412" text-anchor="middle" font-size="24" fill="#2F6FED">3  3  1</text><text x="1485" y="462" text-anchor="middle" font-size="24" fill="#138A78">1  4  1</text><text x="1485" y="512" text-anchor="middle" font-size="24" fill="#D66C1F">2  2  3</text>
+    <text x="1359" y="616" text-anchor="middle" font-size="21" font-weight="800">세 행을 한 번에 계산</text>
+    <text x="1359" y="651" text-anchor="middle" font-size="19" fill="#56647A">결과 행은 A · B · C로 분리</text>
+
+    <rect x="68" y="778" width="1536" height="119" rx="16" fill="#15233D"/>
+    <text x="104" y="821" font-size="23" font-weight="800" fill="#FFFFFF">실제 모델이라면</text>
+    <text x="104" y="862" font-size="21" fill="#AFC0D8">H=4 대신 4,096처럼 훨씬 넓은 행을 사용합니다. Batch는 같은 W를 여러 작은 호출로 읽는 대신 더 큰 행렬 곱셈으로 처리할 기회를 만듭니다.</text>
+  </g>
+  <defs><marker id="lbArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10z" fill="#8492A8"/></marker></defs>
+</svg>

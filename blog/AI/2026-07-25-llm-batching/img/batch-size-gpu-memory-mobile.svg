@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1840" viewBox="0 0 720 1840" role="img" aria-labelledby="bsgmmTitle bsgmmDesc">
+  <title id="bsgmmTitle">모바일용 Batch 크기와 GPU 자원 변화</title>
+  <desc id="bsgmmDesc">Batch N이 1에서 8로 커질 때 같은 가중치로 더 많은 행을 계산하고 메모리 항목이 다르게 변하는 모습입니다.</desc>
+  <rect width="720" height="1840" fill="#F7F9FC"/>
+  <rect width="720" height="12" fill="#F08A3C"/>
+  <g font-family="Pretendard, 'Noto Sans KR', Arial, sans-serif" fill="#15233D">
+    <text x="38" y="66" font-size="31" font-weight="800">Batch를 키우면</text>
+    <text x="38" y="106" font-size="27" font-weight="800">연산과 메모리는 다르게 변합니다</text>
+    <text x="38" y="145" font-size="23" fill="#66758B">같은 가중치 · 더 많은 Token 위치</text>
+
+    <rect x="34" y="188" width="652" height="354" rx="16" fill="#FFFFFF" stroke="#D9E0EA" stroke-width="2"/>
+    <text x="70" y="238" font-size="28" font-weight="800">작은 Batch · N=1</text>
+    <text x="70" y="274" font-size="23" fill="#66758B">숫자 한 줄 × 가중치 행렬</text>
+    <rect x="98" y="334" width="68" height="68" rx="9" fill="#2F6FED"/><text x="132" y="377" text-anchor="middle" font-size="24" font-weight="800" fill="#FFFFFF">x</text>
+    <text x="208" y="378" font-size="30" font-weight="800">×</text>
+    <rect x="270" y="312" width="306" height="112" rx="12" fill="#15233D"/>
+    <path d="M346 312V424M422 312V424M498 312V424M270 368H576" stroke="#536078" stroke-width="2"/>
+    <text x="423" y="462" text-anchor="middle" font-size="22" font-weight="700">W · 32MiB</text>
+    <rect x="70" y="484" width="580" height="36" rx="8" fill="#FFF0E4"/><text x="360" y="509" text-anchor="middle" font-size="21" font-weight="800" fill="#D66C1F">작은 GEMV · 결과 하나가 비용을 부담</text>
+
+    <rect x="34" y="580" width="652" height="438" rx="16" fill="#FFFFFF" stroke="#C9D8F4" stroke-width="3"/>
+    <text x="70" y="630" font-size="28" font-weight="800" fill="#2F6FED">큰 Batch · N=8</text>
+    <text x="70" y="666" font-size="23" fill="#66758B">숫자 여덟 줄 × 같은 가중치 행렬</text>
+    <g fill="#2F6FED">
+      <rect x="82" y="724" width="124" height="20" rx="5"/><rect x="82" y="751" width="124" height="20" rx="5"/><rect x="82" y="778" width="124" height="20" rx="5"/><rect x="82" y="805" width="124" height="20" rx="5"/>
+      <rect x="82" y="832" width="124" height="20" rx="5"/><rect x="82" y="859" width="124" height="20" rx="5"/><rect x="82" y="886" width="124" height="20" rx="5"/><rect x="82" y="913" width="124" height="20" rx="5"/>
+    </g>
+    <text x="244" y="839" font-size="30" font-weight="800">×</text>
+    <rect x="298" y="760" width="306" height="112" rx="12" fill="#15233D"/>
+    <path d="M374 760V872M450 760V872M526 760V872M298 816H604" stroke="#536078" stroke-width="2"/>
+    <text x="451" y="910" text-anchor="middle" font-size="22" font-weight="700">같은 W · 32MiB</text>
+    <rect x="70" y="954" width="580" height="40" rx="8" fill="#E8F5F2"/><text x="360" y="981" text-anchor="middle" font-size="21" font-weight="800" fill="#138A78">더 큰 GEMM · 가중치 재사용 기회 증가</text>
+
+    <rect x="34" y="1056" width="652" height="586" rx="16" fill="#FFFFFF" stroke="#F0D6BF" stroke-width="3"/>
+    <text x="70" y="1107" font-size="29" font-weight="800">GPU 메모리는 항목별로 봅니다</text>
+    <text x="70" y="1166" font-size="25" font-weight="800">모델 가중치</text>
+    <rect x="70" y="1186" width="580" height="52" rx="10" fill="#15233D"/><text x="360" y="1220" text-anchor="middle" font-size="23" font-weight="800" fill="#FFFFFF">Batch와 무관하게 거의 고정</text>
+    <text x="70" y="1295" font-size="25" font-weight="800">Activation · Workspace</text>
+    <rect x="70" y="1315" width="340" height="52" rx="10" fill="#2F6FED"/><rect x="422" y="1315" width="228" height="52" rx="10" fill="#AFC7F7"/>
+    <text x="360" y="1404" text-anchor="middle" font-size="22" fill="#66758B">이번 반복의 Batched Token과 함께 증가</text>
+    <text x="70" y="1461" font-size="25" font-weight="800">KV Cache</text>
+    <rect x="70" y="1481" width="182" height="52" rx="10" fill="#138A78"/><rect x="264" y="1481" width="182" height="52" rx="10" fill="#49AC9C"/><rect x="458" y="1481" width="192" height="52" rx="10" fill="#8CD0C4"/>
+    <text x="360" y="1570" text-anchor="middle" font-size="22" fill="#66758B">활성 Sequence 수 × 지금까지의 길이</text>
+    <text x="360" y="1612" text-anchor="middle" font-size="22" fill="#C43F3F">메모리가 차면 새 요청을 받기 어렵습니다</text>
+
+    <rect x="34" y="1680" width="652" height="112" rx="16" fill="#15233D"/>
+    <text x="360" y="1724" text-anchor="middle" font-size="23" font-weight="800" fill="#FFFFFF">Batch가 작을 때: 효율과 Throughput 증가</text>
+    <text x="360" y="1762" text-anchor="middle" font-size="22" fill="#D9E0EA">너무 클 때: 반복 시간과 메모리 압력 증가</text>
+  </g>
+</svg>

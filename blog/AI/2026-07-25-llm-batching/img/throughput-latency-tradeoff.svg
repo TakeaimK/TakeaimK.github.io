@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941" role="img" aria-labelledby="tltTitle tltDesc">
+  <title id="tltTitle">Batching 강도에 따른 Throughput과 TTFT TPOT의 상충 관계</title>
+  <desc id="tltDesc">Batching을 늘리면 Throughput은 증가하다 포화되고 TTFT와 TPOT는 점차 증가할 수 있음을 보여 주는 개념도입니다.</desc>
+  <rect width="1672" height="941" fill="#F7F9FC"/>
+  <rect width="1672" height="12" fill="#E24A4A"/>
+  <defs><marker id="tltArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5 0 10z" fill="#8492A8"/></marker></defs>
+  <g font-family="Pretendard, 'Noto Sans KR', Arial, sans-serif" fill="#15233D">
+    <text x="74" y="78" font-size="40" font-weight="800">Throughput이 늘어도 사용자의 기다림은 함께 늘 수 있습니다</text>
+    <text x="74" y="122" font-size="24" fill="#66758B">아래 곡선은 방향을 설명하는 개념도이며, 특정 모델의 측정값이 아닙니다.</text>
+
+    <rect x="64" y="166" width="1000" height="610" rx="18" fill="#FFFFFF" stroke="#D9E0EA" stroke-width="2"/>
+    <text x="104" y="220" font-size="28" font-weight="800">Batching 강도를 높였을 때의 상대 변화</text>
+    <line x1="142" y1="684" x2="990" y2="684" stroke="#8492A8" stroke-width="4" marker-end="url(#tltArrow)"/>
+    <line x1="142" y1="684" x2="142" y2="286" stroke="#8492A8" stroke-width="4" marker-end="url(#tltArrow)"/>
+    <text x="566" y="731" text-anchor="middle" font-size="20" font-weight="700" fill="#66758B">동시 Sequence · Batched Token · 수집 대기 증가</text>
+    <text x="94" y="475" transform="rotate(-90 94 475)" text-anchor="middle" font-size="20" font-weight="700" fill="#66758B">상대값</text>
+
+    <rect x="452" y="286" width="220" height="398" fill="#E8F5F2" opacity="0.72"/>
+    <text x="562" y="316" text-anchor="middle" font-size="18" font-weight="800" fill="#138A78">Latency 목표 안의 후보 구간</text>
+    <line x1="672" y1="286" x2="672" y2="684" stroke="#E24A4A" stroke-width="3" stroke-dasharray="10 9"/>
+    <text x="689" y="346" font-size="18" font-weight="800" fill="#C43F3F">허용 Latency 경계</text>
+
+    <path d="M156 646 C270 570 354 452 470 380 C596 302 730 292 970 288" fill="none" stroke="#2F6FED" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="470" cy="380" r="8" fill="#2F6FED"/>
+    <text x="788" y="276" font-size="21" font-weight="800" fill="#2F6FED">Output Token Throughput</text>
+    <text x="788" y="304" font-size="18" fill="#66758B">증가하다 포화</text>
+
+    <path d="M156 620 C336 610 480 578 612 508 C736 442 848 350 970 312" fill="none" stroke="#F08A3C" stroke-width="7" stroke-linecap="round"/>
+    <text x="789" y="430" font-size="21" font-weight="800" fill="#D66C1F">TTFT</text>
+    <text x="789" y="458" font-size="18" fill="#66758B">대기열·수집 지연</text>
+
+    <path d="M156 656 C352 648 520 626 648 568 C760 518 868 430 970 340" fill="none" stroke="#E24A4A" stroke-width="7" stroke-linecap="round"/>
+    <text x="799" y="530" font-size="21" font-weight="800" fill="#C43F3F">TPOT</text>
+    <text x="799" y="558" font-size="18" fill="#66758B">무거워진 Decode 반복</text>
+
+    <rect x="1114" y="166" width="494" height="610" rx="18" fill="#FFFFFF" stroke="#D9E0EA" stroke-width="2"/>
+    <text x="1154" y="220" font-size="28" font-weight="800">어디에서 시간이 늘까요?</text>
+    <rect x="1154" y="270" width="414" height="126" rx="14" fill="#FFF0E4"/>
+    <text x="1186" y="307" font-size="22" font-weight="800" fill="#D66C1F">TTFT</text>
+    <text x="1186" y="340" font-size="19">요청 수집 대기</text>
+    <text x="1186" y="370" font-size="19">+ Scheduler 대기 + Prefill</text>
+    <rect x="1154" y="426" width="414" height="126" rx="14" fill="#FFF4F1"/>
+    <text x="1186" y="463" font-size="22" font-weight="800" fill="#C43F3F">TPOT</text>
+    <text x="1186" y="496" font-size="19">한 Decode 반복의 실행 시간</text>
+    <text x="1186" y="526" font-size="19">+ 함께 들어온 Prefill의 영향</text>
+    <rect x="1154" y="582" width="414" height="154" rx="14" fill="#EAF1FF"/>
+    <text x="1186" y="619" font-size="22" font-weight="800" fill="#2F6FED">튜닝 기준</text>
+    <text x="1186" y="653" font-size="19">p95 TTFT·TPOT 한도를 먼저 정하고</text>
+    <text x="1186" y="684" font-size="19">그 범위에서 Throughput을 높입니다</text>
+    <text x="1186" y="716" font-size="18" fill="#66758B">평균만 보지 말고 p99와 대기열도 확인</text>
+
+    <rect x="188" y="824" width="1296" height="70" rx="16" fill="#15233D"/>
+    <text x="836" y="868" text-anchor="middle" font-size="23" font-weight="800" fill="#FFFFFF">최대 Batch가 아니라, 서비스의 Latency 목표를 지키는 가장 높은 Throughput을 찾습니다</text>
+  </g>
+</svg>

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941" role="img" aria-labelledby="bsTitle bsDesc">
+  <title id="bsTitle">Request, Sequence, Batch의 관계</title>
+  <desc id="bsDesc">요청이 진행 중인 시퀀스를 만들고, 하나의 시퀀스가 여러 계산 차례의 배치에 반복해서 들어가는 관계를 보여 줍니다.</desc>
+  <rect width="1672" height="941" fill="#F7F9FC"/>
+  <rect width="1672" height="14" fill="#E24A4A"/>
+  <defs>
+    <marker id="bsArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10z" fill="#8492A8"/></marker>
+  </defs>
+  <g font-family="Pretendard, 'Noto Sans KR', Arial, sans-serif" fill="#15233D">
+    <text x="82" y="88" font-size="48" font-weight="800">Sequence는 이어지고, Batch는 계산할 때마다 만들어집니다</text>
+    <text x="82" y="132" font-size="24" fill="#56647A">하나의 답변 흐름이 여러 Batch를 지나가는 모습을 먼저 잡아 보겠습니다</text>
+
+    <rect x="68" y="174" width="438" height="168" rx="16" fill="#FFFFFF" stroke="#D9E0EA" stroke-width="2"/>
+    <rect x="68" y="174" width="438" height="10" rx="5" fill="#2F6FED"/>
+    <text x="102" y="225" font-size="27" font-weight="800" fill="#2F6FED">Request</text>
+    <text x="102" y="267" font-size="25" font-weight="700">사용자가 보낸 질문 한 건</text>
+    <text x="102" y="306" font-size="20" fill="#66758B">API 요청이 들어오면 시작합니다</text>
+
+    <path d="M520 258H560" fill="none" stroke="#8492A8" stroke-width="5" marker-end="url(#bsArrow)"/>
+
+    <rect x="578" y="174" width="516" height="168" rx="16" fill="#FFFFFF" stroke="#CFE7E2" stroke-width="2"/>
+    <rect x="578" y="174" width="516" height="10" rx="5" fill="#138A78"/>
+    <text x="612" y="225" font-size="27" font-weight="800" fill="#138A78">Sequence</text>
+    <text x="612" y="267" font-size="25" font-weight="700">답변 생성이 끝날 때까지 이어지는 흐름</text>
+    <text x="612" y="306" font-size="20" fill="#66758B">Prompt · 생성 Token · KV Cache 상태가 연결됩니다</text>
+
+    <path d="M1108 258H1148" fill="none" stroke="#8492A8" stroke-width="5" marker-end="url(#bsArrow)"/>
+
+    <rect x="1166" y="174" width="438" height="168" rx="16" fill="#FFFFFF" stroke="#F0D6BF" stroke-width="2"/>
+    <rect x="1166" y="174" width="438" height="10" rx="5" fill="#F08A3C"/>
+    <text x="1200" y="225" font-size="27" font-weight="800" fill="#D66C1F">Batch</text>
+    <text x="1200" y="267" font-size="25" font-weight="700">이번에 함께 계산할 작업 묶음</text>
+    <text x="1200" y="306" font-size="20" fill="#66758B">한 차례의 모델 계산이 끝나면 사라집니다</text>
+
+    <rect x="68" y="382" width="1536" height="420" rx="18" fill="#FFFFFF" stroke="#D9E0EA" stroke-width="2"/>
+    <text x="102" y="435" font-size="31" font-weight="800">같은 Sequence가 다음 Batch에도 다시 들어갈 수 있습니다</text>
+    <text x="102" y="472" font-size="21" fill="#66758B">B는 답변이 아직 끝나지 않아 세 차례 모두 계산됩니다</text>
+
+    <rect x="102" y="510" width="430" height="245" rx="15" fill="#F5F8FC" stroke="#DCE3EC" stroke-width="2"/>
+    <text x="317" y="554" text-anchor="middle" font-size="25" font-weight="800">Batch 1</text>
+    <text x="317" y="584" text-anchor="middle" font-size="18" fill="#66758B">첫 번째 계산 차례</text>
+    <rect x="136" y="618" width="110" height="62" rx="10" fill="#2F6FED"/><text x="191" y="658" text-anchor="middle" font-size="22" font-weight="800" fill="#FFFFFF">A</text>
+    <rect x="262" y="618" width="110" height="62" rx="10" fill="#138A78"/><text x="317" y="658" text-anchor="middle" font-size="22" font-weight="800" fill="#FFFFFF">B</text>
+    <rect x="388" y="618" width="110" height="62" rx="10" fill="#F08A3C"/><text x="443" y="658" text-anchor="middle" font-size="22" font-weight="800" fill="#FFFFFF">C</text>
+    <text x="317" y="722" text-anchor="middle" font-size="19" fill="#56647A">계산 뒤 A의 답변이 완료됩니다</text>
+
+    <path d="M546 649H584" fill="none" stroke="#8492A8" stroke-width="5" marker-end="url(#bsArrow)"/>
+
+    <rect x="600" y="510" width="430" height="245" rx="15" fill="#F5F8FC" stroke="#DCE3EC" stroke-width="2"/>
+    <text x="815" y="554" text-anchor="middle" font-size="25" font-weight="800">Batch 2</text>
+    <text x="815" y="584" text-anchor="middle" font-size="18" fill="#66758B">다음 계산 차례</text>
+    <rect x="634" y="618" width="110" height="62" rx="10" fill="#138A78"/><text x="689" y="658" text-anchor="middle" font-size="22" font-weight="800" fill="#FFFFFF">B</text>
+    <rect x="760" y="618" width="110" height="62" rx="10" fill="#F08A3C"/><text x="815" y="658" text-anchor="middle" font-size="22" font-weight="800" fill="#FFFFFF">C</text>
+    <rect x="886" y="618" width="110" height="62" rx="10" fill="#E24A4A"/><text x="941" y="658" text-anchor="middle" font-size="22" font-weight="800" fill="#FFFFFF">D</text>
+    <text x="815" y="722" text-anchor="middle" font-size="19" fill="#56647A">A는 빠지고 새로 도착한 D가 들어옵니다</text>
+
+    <path d="M1044 649H1082" fill="none" stroke="#8492A8" stroke-width="5" marker-end="url(#bsArrow)"/>
+
+    <rect x="1098" y="510" width="472" height="245" rx="15" fill="#F5F8FC" stroke="#DCE3EC" stroke-width="2"/>
+    <text x="1334" y="554" text-anchor="middle" font-size="25" font-weight="800">Batch 3</text>
+    <text x="1334" y="584" text-anchor="middle" font-size="18" fill="#66758B">그다음 계산 차례</text>
+    <rect x="1208" y="618" width="110" height="62" rx="10" fill="#138A78"/><text x="1263" y="658" text-anchor="middle" font-size="22" font-weight="800" fill="#FFFFFF">B</text>
+    <rect x="1350" y="618" width="110" height="62" rx="10" fill="#E24A4A"/><text x="1405" y="658" text-anchor="middle" font-size="22" font-weight="800" fill="#FFFFFF">D</text>
+    <text x="1334" y="722" text-anchor="middle" font-size="19" fill="#56647A">C도 완료되어 B와 D만 남습니다</text>
+
+    <rect x="68" y="834" width="1536" height="78" rx="14" fill="#15233D"/>
+    <text x="836" y="883" text-anchor="middle" font-size="24" font-weight="800" fill="#FFFFFF">Sequence B는 하나이지만 Batch 1 · 2 · 3에 반복해서 포함됩니다</text>
+  </g>
+</svg>

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941" role="img" aria-labelledby="ebcTitle ebcDesc">
+  <title id="ebcTitle">vLLM, SGLang, TGI의 Batching 조정값 비교</title>
+  <desc id="ebcDesc">세 엔진에서 동시 실행 수, Token 또는 메모리 예산, 대기 요청 합류를 조정하고 관찰하는 옵션을 비교합니다.</desc>
+  <rect width="1672" height="941" fill="#F7F9FC"/>
+  <rect width="1672" height="12" fill="#19A89A"/>
+  <g font-family="Pretendard, 'Noto Sans KR', Arial, sans-serif" fill="#15233D">
+    <text x="72" y="76" font-size="40" font-weight="800">엔진마다 이름은 달라도 세 가지 질문을 확인합니다</text>
+    <text x="72" y="120" font-size="24" fill="#66758B">동시 실행 수 · Token과 메모리 예산 · 대기 요청이 합류하는 시점</text>
+
+    <rect x="60" y="166" width="486" height="574" rx="18" fill="#FFFFFF" stroke="#BFD0F4" stroke-width="2"/>
+    <rect x="60" y="166" width="486" height="84" rx="18" fill="#EAF1FF"/>
+    <rect x="60" y="232" width="486" height="18" fill="#EAF1FF"/>
+    <circle cx="106" cy="208" r="18" fill="#2F6FED"/>
+    <text x="140" y="217" font-size="30" font-weight="800">vLLM 0.26.0</text>
+    <text x="94" y="290" font-size="22" font-weight="800" fill="#2F6FED">한 Scheduler 반복의 상한</text>
+    <rect x="92" y="318" width="422" height="100" rx="13" fill="#F7F9FC"/>
+    <text x="116" y="354" font-size="21" font-weight="800">--max-num-seqs</text>
+    <text x="116" y="389" font-size="19" fill="#66758B">동시에 계산할 Sequence 수</text>
+    <rect x="92" y="434" width="422" height="100" rx="13" fill="#F7F9FC"/>
+    <text x="116" y="470" font-size="21" font-weight="800">--max-num-batched-tokens</text>
+    <text x="116" y="505" font-size="19" fill="#66758B">한 반복에서 처리할 Token 수</text>
+    <rect x="92" y="550" width="422" height="100" rx="13" fill="#F7F9FC"/>
+    <text x="116" y="586" font-size="21" font-weight="800">--gpu-memory-utilization</text>
+    <text x="116" y="621" font-size="19" fill="#66758B">KV Cache를 포함한 메모리 예산</text>
+    <rect x="92" y="674" width="422" height="42" rx="10" fill="#2F6FED"/>
+    <text x="303" y="702" text-anchor="middle" font-size="19" font-weight="800" fill="#FFFFFF">실제 반복 Token · Running · Waiting · KV</text>
+
+    <rect x="593" y="166" width="486" height="574" rx="18" fill="#FFFFFF" stroke="#A9DDD6" stroke-width="2"/>
+    <rect x="593" y="166" width="486" height="84" rx="18" fill="#E8F5F2"/>
+    <rect x="593" y="232" width="486" height="18" fill="#E8F5F2"/>
+    <circle cx="639" cy="208" r="18" fill="#19A89A"/>
+    <text x="673" y="217" font-size="30" font-weight="800">SGLang 0.5.16</text>
+    <text x="627" y="290" font-size="22" font-weight="800" fill="#138A78">실행 요청과 메모리 풀</text>
+    <rect x="625" y="318" width="422" height="100" rx="13" fill="#F7F9FC"/>
+    <text x="649" y="354" font-size="21" font-weight="800">--max-running-requests</text>
+    <text x="649" y="389" font-size="19" fill="#66758B">동시에 실행할 요청 수</text>
+    <rect x="625" y="434" width="422" height="100" rx="13" fill="#F7F9FC"/>
+    <text x="649" y="470" font-size="21" font-weight="800">--chunked-prefill-size</text>
+    <text x="649" y="505" font-size="19" fill="#66758B">Prefill Chunk의 최대 Token 수</text>
+    <rect x="625" y="550" width="422" height="100" rx="13" fill="#F7F9FC"/>
+    <text x="649" y="586" font-size="21" font-weight="800">--mem-fraction-static</text>
+    <text x="649" y="621" font-size="19" fill="#66758B">가중치와 KV 메모리 풀의 비율</text>
+    <rect x="625" y="674" width="422" height="42" rx="10" fill="#19A89A"/>
+    <text x="836" y="702" text-anchor="middle" font-size="19" font-weight="800" fill="#FFFFFF">Running · Queue · Token usage · gen tok/s</text>
+
+    <rect x="1126" y="166" width="486" height="574" rx="18" fill="#FFFFFF" stroke="#F0D6BF" stroke-width="2"/>
+    <rect x="1126" y="166" width="486" height="84" rx="18" fill="#FFF0E4"/>
+    <rect x="1126" y="232" width="486" height="18" fill="#FFF0E4"/>
+    <circle cx="1172" cy="208" r="18" fill="#F08A3C"/>
+    <text x="1206" y="217" font-size="30" font-weight="800">TGI 3.3.7</text>
+    <text x="1160" y="290" font-size="22" font-weight="800" fill="#D66C1F">수신 상한과 Batch 예산</text>
+    <rect x="1158" y="318" width="422" height="100" rx="13" fill="#F7F9FC"/>
+    <text x="1182" y="354" font-size="21" font-weight="800">--max-concurrent-requests</text>
+    <text x="1182" y="389" font-size="19" fill="#66758B">요청 수신 상한 · GPU Batch 수 아님</text>
+    <rect x="1158" y="434" width="422" height="100" rx="13" fill="#F7F9FC"/>
+    <text x="1182" y="470" font-size="21" font-weight="800">--max-batch-total-tokens</text>
+    <text x="1182" y="505" font-size="19" fill="#66758B">실행 Batch 전체의 Token 예산</text>
+    <rect x="1158" y="550" width="422" height="100" rx="13" fill="#F7F9FC"/>
+    <text x="1182" y="583" font-size="19" font-weight="800">--waiting-served-ratio</text>
+    <text x="1182" y="611" font-size="19" font-weight="800">--max-waiting-tokens</text>
+    <text x="1438" y="611" font-size="18" fill="#66758B">합류 시점</text>
+    <rect x="1158" y="674" width="422" height="42" rx="10" fill="#F08A3C"/>
+    <text x="1369" y="702" text-anchor="middle" font-size="19" font-weight="800" fill="#FFFFFF">현재 Batch · 다음 Batch · Queue · Latency</text>
+
+    <rect x="180" y="792" width="1312" height="100" rx="17" fill="#15233D"/>
+    <text x="836" y="833" text-anchor="middle" font-size="24" font-weight="800" fill="#FFFFFF">상한값만 보지 말고 실제 Batch와 대기열이 어떻게 변했는지 확인합니다</text>
+    <text x="836" y="869" text-anchor="middle" font-size="21" fill="#D9E0EA">Output Token Throughput + p95 TTFT·TPOT + Running·Waiting + KV 또는 Token 사용률</text>
+  </g>
+</svg>

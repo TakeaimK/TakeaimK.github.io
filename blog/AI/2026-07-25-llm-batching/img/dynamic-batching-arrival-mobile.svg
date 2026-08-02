@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1580" viewBox="0 0 720 1580" role="img" aria-labelledby="dbamTitle dbamDesc">
+  <title id="dbamTitle">모바일용 Dynamic Batching 흐름</title>
+  <desc id="dbamDesc">서로 다른 시각에 도착한 A, B, C 요청을 6밀리초 대기 창 안에서 한 Batch로 만드는 흐름입니다.</desc>
+  <rect width="720" height="1580" fill="#F7F9FC"/>
+  <rect width="720" height="12" fill="#2F6FED"/>
+  <defs><marker id="dbamArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10z" fill="#8492A8"/></marker></defs>
+  <g font-family="Pretendard, 'Noto Sans KR', Arial, sans-serif" fill="#15233D">
+    <text x="38" y="66" font-size="31" font-weight="800">Dynamic Batching</text>
+    <text x="38" y="106" font-size="27" font-weight="800">출발 직전에 요청을 모읍니다</text>
+    <text x="38" y="145" font-size="23" fill="#66758B">최대 4개 · 대기 한도 6ms인 예시</text>
+
+    <rect x="34" y="186" width="652" height="170" rx="16" fill="#FFFFFF" stroke="#D9E0EA" stroke-width="2"/>
+    <text x="64" y="230" font-size="27" font-weight="800">요청 도착</text>
+    <line x1="82" y1="298" x2="634" y2="298" stroke="#AAB5C4" stroke-width="4" marker-end="url(#dbamArrow)"/>
+    <circle cx="112" cy="298" r="13" fill="#2F6FED"/><circle cx="308" cy="298" r="13" fill="#138A78"/><circle cx="528" cy="298" r="13" fill="#F08A3C"/>
+    <text x="92" y="273" font-size="22" font-weight="800" fill="#2F6FED">A · 0ms</text>
+    <text x="278" y="273" font-size="22" font-weight="800" fill="#138A78">B · 2ms</text>
+    <text x="498" y="273" font-size="22" font-weight="800" fill="#D66C1F">C · 5ms</text>
+
+    <path d="M360 370V418" stroke="#8492A8" stroke-width="5" marker-end="url(#dbamArrow)"/>
+    <rect x="34" y="438" width="652" height="250" rx="16" fill="#EAF1FF" stroke="#2F6FED" stroke-width="2"/>
+    <text x="360" y="488" text-anchor="middle" font-size="27" font-weight="800" fill="#2F6FED">대기열에서 6ms까지 수집</text>
+    <rect x="74" y="535" width="156" height="72" rx="11" fill="#2F6FED"/><text x="152" y="580" text-anchor="middle" font-size="25" font-weight="800" fill="#FFFFFF">A</text>
+    <rect x="282" y="535" width="156" height="72" rx="11" fill="#138A78"/><text x="360" y="580" text-anchor="middle" font-size="25" font-weight="800" fill="#FFFFFF">B</text>
+    <rect x="490" y="535" width="156" height="72" rx="11" fill="#F08A3C"/><text x="568" y="580" text-anchor="middle" font-size="25" font-weight="800" fill="#FFFFFF">C</text>
+    <text x="360" y="642" text-anchor="middle" font-size="22" fill="#52637A">네 번째 요청이 없어도</text>
+    <text x="360" y="672" text-anchor="middle" font-size="22" fill="#52637A">제한 시간이 끝나면 실행합니다</text>
+
+    <path d="M360 702V750" stroke="#8492A8" stroke-width="5" marker-end="url(#dbamArrow)"/>
+    <rect x="34" y="770" width="652" height="185" rx="16" fill="#15233D"/>
+    <text x="360" y="821" text-anchor="middle" font-size="27" font-weight="800" fill="#FFFFFF">GPU 실행 1회</text>
+    <text x="360" y="861" text-anchor="middle" font-size="24" fill="#D9E0EA">Batch [A, B, C]</text>
+    <text x="360" y="914" text-anchor="middle" font-size="23" fill="#7DE0CE">작은 실행 세 번을 한 묶음으로 바꿈</text>
+
+    <rect x="34" y="1002" width="652" height="214" rx="16" fill="#FFFFFF" stroke="#D9E0EA" stroke-width="2"/>
+    <text x="70" y="1050" font-size="27" font-weight="800">개선되는 점</text>
+    <circle cx="82" cy="1095" r="7" fill="#138A78"/><text x="106" y="1103" font-size="23">요청이 동시에 올 필요가 없습니다</text>
+    <circle cx="82" cy="1147" r="7" fill="#138A78"/><text x="106" y="1155" font-size="23">초기 Batch를 더 크게 만들 수 있습니다</text>
+    <text x="70" y="1192" font-size="21" fill="#66758B">트래픽과 짧은 대기 시간이 함께 필요합니다</text>
+
+    <rect x="34" y="1252" width="652" height="254" rx="16" fill="#FFF4F1" stroke="#E24A4A" stroke-width="2"/>
+    <text x="70" y="1302" font-size="27" font-weight="800" fill="#C43F3F">남는 문제</text>
+    <text x="70" y="1350" font-size="23">실행 뒤 B가 먼저 끝나도</text>
+    <text x="70" y="1386" font-size="23">새 요청 D가 곧바로 들어오지는 못합니다</text>
+    <rect x="70" y="1424" width="170" height="48" rx="9" fill="#2F6FED"/><text x="155" y="1456" text-anchor="middle" font-size="22" font-weight="800" fill="#FFFFFF">A 생성 중</text>
+    <rect x="274" y="1424" width="170" height="48" rx="9" fill="#E6EAF0"/><text x="359" y="1456" text-anchor="middle" font-size="22" font-weight="800" fill="#66758B">B 완료</text>
+    <rect x="478" y="1424" width="170" height="48" rx="9" fill="#F08A3C"/><text x="563" y="1456" text-anchor="middle" font-size="22" font-weight="800" fill="#FFFFFF">C 생성 중</text>
+  </g>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1840" viewBox="0 0 720 1840" role="img" aria-labelledby="cbrmTitle cbrmDesc">
+  <title id="cbrmTitle">모바일용 Continuous Batching 흐름</title>
+  <desc id="cbrmDesc">세 번의 Scheduler 반복 사이에 완료된 Sequence를 빼고 D와 E를 차례로 넣는 과정입니다.</desc>
+  <rect width="720" height="1840" fill="#F7F9FC"/>
+  <rect width="720" height="12" fill="#138A78"/>
+  <defs><marker id="cbrmArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10z" fill="#8492A8"/></marker></defs>
+  <g font-family="Pretendard, 'Noto Sans KR', Arial, sans-serif" fill="#15233D">
+    <text x="38" y="66" font-size="31" font-weight="800">Continuous Batching</text>
+    <text x="38" y="106" font-size="27" font-weight="800">반복마다 빈자리를 다시 씁니다</text>
+    <text x="38" y="145" font-size="22" fill="#66758B">완료된 Sequence를 빼고 대기 요청을 받습니다</text>
+
+    <rect x="34" y="188" width="652" height="386" rx="16" fill="#FFFFFF" stroke="#D9E0EA" stroke-width="2"/>
+    <text x="360" y="235" text-anchor="middle" font-size="28" font-weight="800">Scheduler 반복 1</text>
+    <rect x="72" y="274" width="576" height="72" rx="11" fill="#2F6FED"/><text x="102" y="318" font-size="24" font-weight="800" fill="#FFFFFF">A · 생성 중</text>
+    <rect x="72" y="364" width="576" height="72" rx="11" fill="#138A78"/><text x="102" y="408" font-size="24" font-weight="800" fill="#FFFFFF">B · 이번 반복에서 완료</text>
+    <rect x="72" y="454" width="576" height="72" rx="11" fill="#F08A3C"/><text x="102" y="498" font-size="24" font-weight="800" fill="#FFFFFF">C · 생성 중</text>
+    <text x="360" y="554" text-anchor="middle" font-size="22" font-weight="700" fill="#C43F3F">B 종료 → B의 KV Cache 해제 가능</text>
+
+    <path d="M360 588V632" stroke="#8492A8" stroke-width="5" marker-end="url(#cbrmArrow)"/>
+    <rect x="34" y="652" width="652" height="386" rx="16" fill="#FFFFFF" stroke="#CFE7E2" stroke-width="3"/>
+    <text x="360" y="699" text-anchor="middle" font-size="28" font-weight="800">Scheduler 반복 2</text>
+    <rect x="72" y="738" width="576" height="72" rx="11" fill="#2F6FED"/><text x="102" y="782" font-size="24" font-weight="800" fill="#FFFFFF">A · 계속 생성</text>
+    <rect x="72" y="828" width="576" height="72" rx="11" fill="#E24A4A"/><text x="102" y="872" font-size="24" font-weight="800" fill="#FFFFFF">D · 새로 진입 · Prefill</text>
+    <rect x="72" y="918" width="576" height="72" rx="11" fill="#F08A3C"/><text x="102" y="962" font-size="24" font-weight="800" fill="#FFFFFF">C · 이번 반복에서 완료</text>
+    <text x="360" y="1018" text-anchor="middle" font-size="22" font-weight="700" fill="#D66C1F">C 종료 → 다음 요청을 받을 여유</text>
+
+    <path d="M360 1052V1096" stroke="#8492A8" stroke-width="5" marker-end="url(#cbrmArrow)"/>
+    <rect x="34" y="1116" width="652" height="386" rx="16" fill="#FFFFFF" stroke="#CFE7E2" stroke-width="3"/>
+    <text x="360" y="1163" text-anchor="middle" font-size="28" font-weight="800">Scheduler 반복 3</text>
+    <rect x="72" y="1202" width="576" height="72" rx="11" fill="#2F6FED"/><text x="102" y="1246" font-size="24" font-weight="800" fill="#FFFFFF">A · 계속 생성</text>
+    <rect x="72" y="1292" width="576" height="72" rx="11" fill="#E24A4A"/><text x="102" y="1336" font-size="24" font-weight="800" fill="#FFFFFF">D · 계속 생성</text>
+    <rect x="72" y="1382" width="576" height="72" rx="11" fill="#7A64D6"/><text x="102" y="1426" font-size="24" font-weight="800" fill="#FFFFFF">E · 새로 진입 · Prefill</text>
+    <text x="360" y="1482" text-anchor="middle" font-size="22" font-weight="700" fill="#138A78">세 자리 모두 다시 사용 중</text>
+
+    <rect x="34" y="1544" width="652" height="246" rx="16" fill="#15233D"/>
+    <text x="360" y="1593" text-anchor="middle" font-size="27" font-weight="800" fill="#FFFFFF">빈자리는 고정 좌석이 아닙니다</text>
+    <text x="360" y="1633" text-anchor="middle" font-size="22" fill="#D9E0EA">Scheduler가 다음 세 예산을 다시 계산합니다</text>
+    <rect x="76" y="1672" width="568" height="34" rx="8" fill="#2F6FED"/><text x="360" y="1696" text-anchor="middle" font-size="21" font-weight="800" fill="#FFFFFF">동시 Sequence 수</text>
+    <rect x="76" y="1717" width="568" height="34" rx="8" fill="#138A78"/><text x="360" y="1741" text-anchor="middle" font-size="21" font-weight="800" fill="#FFFFFF">이번 반복의 Batched Token 수</text>
+    <rect x="76" y="1762" width="568" height="34" rx="8" fill="#F08A3C"/><text x="360" y="1786" text-anchor="middle" font-size="21" font-weight="800" fill="#FFFFFF">남은 KV Cache 공간</text>
+  </g>
+</svg>

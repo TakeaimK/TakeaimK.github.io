@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1580" viewBox="0 0 720 1580" role="img" aria-labelledby="bsmTitle bsmDesc">
+  <title id="bsmTitle">Request, Sequence, Batch의 관계</title>
+  <desc id="bsmDesc">요청, 시퀀스, 배치를 차례로 정의하고 하나의 시퀀스가 여러 배치에 반복해서 들어가는 모바일용 그림입니다.</desc>
+  <rect width="720" height="1580" fill="#F7F9FC"/>
+  <rect width="720" height="12" fill="#E24A4A"/>
+  <defs><marker id="bsmArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10z" fill="#8492A8"/></marker></defs>
+  <g font-family="Pretendard, 'Noto Sans KR', Arial, sans-serif" fill="#15233D">
+    <text x="40" y="68" font-size="33" font-weight="800">Sequence는 이어지고</text>
+    <text x="40" y="108" font-size="33" font-weight="800">Batch는 매번 만들어집니다</text>
+
+    <rect x="34" y="148" width="652" height="150" rx="15" fill="#FFFFFF" stroke="#D9E0EA" stroke-width="2"/>
+    <rect x="34" y="148" width="9" height="150" rx="4" fill="#2F6FED"/>
+    <text x="70" y="194" font-size="27" font-weight="800" fill="#2F6FED">Request</text>
+    <text x="70" y="235" font-size="24" font-weight="700">사용자가 보낸 질문 한 건</text>
+    <text x="70" y="270" font-size="19" fill="#66758B">API 요청이 들어오면 시작합니다</text>
+
+    <path d="M360 310V344" stroke="#8492A8" stroke-width="5" marker-end="url(#bsmArrow)"/>
+
+    <rect x="34" y="360" width="652" height="165" rx="15" fill="#FFFFFF" stroke="#CFE7E2" stroke-width="2"/>
+    <rect x="34" y="360" width="9" height="165" rx="4" fill="#138A78"/>
+    <text x="70" y="406" font-size="27" font-weight="800" fill="#138A78">Sequence</text>
+    <text x="70" y="447" font-size="24" font-weight="700">답변이 끝날 때까지 이어지는 흐름</text>
+    <text x="70" y="482" font-size="19" fill="#66758B">Prompt · 생성 Token · KV Cache 상태</text>
+
+    <path d="M360 537V571" stroke="#8492A8" stroke-width="5" marker-end="url(#bsmArrow)"/>
+
+    <rect x="34" y="587" width="652" height="150" rx="15" fill="#FFFFFF" stroke="#F0D6BF" stroke-width="2"/>
+    <rect x="34" y="587" width="9" height="150" rx="4" fill="#F08A3C"/>
+    <text x="70" y="633" font-size="27" font-weight="800" fill="#D66C1F">Batch</text>
+    <text x="70" y="674" font-size="24" font-weight="700">이번에 함께 계산할 작업 묶음</text>
+    <text x="70" y="709" font-size="19" fill="#66758B">한 차례의 계산이 끝나면 사라집니다</text>
+
+    <text x="40" y="798" font-size="29" font-weight="800">B는 세 Batch를 지나갑니다</text>
+    <text x="40" y="834" font-size="20" fill="#66758B">같은 요청이 복제된 것이 아닙니다</text>
+
+    <rect x="34" y="870" width="652" height="166" rx="15" fill="#FFFFFF" stroke="#D9E0EA" stroke-width="2"/>
+    <text x="70" y="918" font-size="24" font-weight="800">Batch 1</text>
+    <rect x="70" y="948" width="150" height="58" rx="10" fill="#2F6FED"/><text x="145" y="985" text-anchor="middle" font-size="21" font-weight="800" fill="#FFFFFF">A</text>
+    <rect x="252" y="948" width="150" height="58" rx="10" fill="#138A78"/><text x="327" y="985" text-anchor="middle" font-size="21" font-weight="800" fill="#FFFFFF">B</text>
+    <rect x="434" y="948" width="150" height="58" rx="10" fill="#F08A3C"/><text x="509" y="985" text-anchor="middle" font-size="21" font-weight="800" fill="#FFFFFF">C</text>
+
+    <path d="M360 1048V1080" stroke="#8492A8" stroke-width="5" marker-end="url(#bsmArrow)"/>
+    <text x="386" y="1073" font-size="18" fill="#66758B">A 완료 · D 도착</text>
+
+    <rect x="34" y="1096" width="652" height="166" rx="15" fill="#FFFFFF" stroke="#D9E0EA" stroke-width="2"/>
+    <text x="70" y="1144" font-size="24" font-weight="800">Batch 2</text>
+    <rect x="70" y="1174" width="150" height="58" rx="10" fill="#138A78"/><text x="145" y="1211" text-anchor="middle" font-size="21" font-weight="800" fill="#FFFFFF">B</text>
+    <rect x="252" y="1174" width="150" height="58" rx="10" fill="#F08A3C"/><text x="327" y="1211" text-anchor="middle" font-size="21" font-weight="800" fill="#FFFFFF">C</text>
+    <rect x="434" y="1174" width="150" height="58" rx="10" fill="#E24A4A"/><text x="509" y="1211" text-anchor="middle" font-size="21" font-weight="800" fill="#FFFFFF">D</text>
+
+    <path d="M360 1274V1306" stroke="#8492A8" stroke-width="5" marker-end="url(#bsmArrow)"/>
+    <text x="386" y="1299" font-size="18" fill="#66758B">C 완료</text>
+
+    <rect x="34" y="1322" width="652" height="140" rx="15" fill="#FFFFFF" stroke="#D9E0EA" stroke-width="2"/>
+    <text x="70" y="1370" font-size="24" font-weight="800">Batch 3</text>
+    <rect x="174" y="1392" width="150" height="48" rx="10" fill="#138A78"/><text x="249" y="1424" text-anchor="middle" font-size="21" font-weight="800" fill="#FFFFFF">B</text>
+    <rect x="396" y="1392" width="150" height="48" rx="10" fill="#E24A4A"/><text x="471" y="1424" text-anchor="middle" font-size="21" font-weight="800" fill="#FFFFFF">D</text>
+
+    <rect x="34" y="1490" width="652" height="62" rx="13" fill="#15233D"/>
+    <text x="360" y="1530" text-anchor="middle" font-size="21" font-weight="800" fill="#FFFFFF">Sequence B 하나가 Batch 1 · 2 · 3에 포함됩니다</text>
+  </g>
+</svg>

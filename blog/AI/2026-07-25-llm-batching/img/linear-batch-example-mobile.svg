@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1540" viewBox="0 0 720 1540" role="img" aria-labelledby="lbmTitle lbmDesc">
+  <title id="lbmTitle">Hidden Size 4인 세 토큰 위치의 Linear 연산 예시</title><desc id="lbmDesc">세 토큰 위치를 행으로 모아 같은 가중치 행렬을 곱하는 모바일용 설명 그림입니다.</desc>
+  <rect width="720" height="1540" fill="#F7F9FC"/><rect width="720" height="12" fill="#E24A4A"/>
+  <g font-family="Pretendard, 'Noto Sans KR', Arial, sans-serif" fill="#15233D">
+    <text x="42" y="72" font-size="33" font-weight="800">Batch Linear 연산의 작은 예시</text><text x="42" y="111" font-size="21" fill="#56647A">Hidden Size 4, 출력 너비 3으로 줄였습니다</text>
+
+    <rect x="34" y="151" width="652" height="323" rx="16" fill="#FFFFFF" stroke="#D9E0EA" stroke-width="2"/><rect x="34" y="151" width="652" height="9" rx="4" fill="#2F6FED"/>
+    <text x="66" y="204" font-size="28" font-weight="800">1. 토큰 위치별 숫자 4개</text>
+    <rect x="66" y="236" width="588" height="61" rx="10" fill="#EDF4FF"/><text x="101" y="276" font-size="22" font-weight="800" fill="#2F6FED">A</text><text x="177" y="276" font-size="23">[ 1, 0, 2, 1 ]</text>
+    <rect x="66" y="313" width="588" height="61" rx="10" fill="#EAFBF7"/><text x="101" y="353" font-size="22" font-weight="800" fill="#138A78">B</text><text x="177" y="353" font-size="23">[ 0, 1, 1, 2 ]</text>
+    <rect x="66" y="390" width="588" height="61" rx="10" fill="#FFF5E9"/><text x="101" y="430" font-size="22" font-weight="800" fill="#D66C1F">C</text><text x="177" y="430" font-size="23">[ 2, 1, 0, 1 ]</text>
+
+    <path d="M360 488V528" stroke="#8492A8" stroke-width="5" marker-end="url(#lbmArrow)"/>
+    <rect x="34" y="545" width="652" height="375" rx="16" fill="#FFFFFF" stroke="#C9D9F8" stroke-width="2"/><rect x="34" y="545" width="652" height="9" rx="4" fill="#2F6FED"/>
+    <text x="66" y="598" font-size="28" font-weight="800">2. X<tspan baseline-shift="sub" font-size="18">batch</tspan> [3, 4]로 쌓기</text>
+    <text x="80" y="666" font-size="22" font-weight="800" fill="#2F6FED">A</text><text x="158" y="666" font-size="27">[ 1   0   2   1 ]</text>
+    <text x="80" y="730" font-size="22" font-weight="800" fill="#138A78">B</text><text x="158" y="730" font-size="27">[ 0   1   1   2 ]</text>
+    <text x="80" y="794" font-size="22" font-weight="800" fill="#D66C1F">C</text><text x="158" y="794" font-size="27">[ 2   1   0   1 ]</text>
+    <rect x="66" y="830" width="588" height="64" rx="10" fill="#EDF4FF"/><text x="360" y="871" text-anchor="middle" font-size="20" font-weight="800" fill="#2F6FED">행 하나 = 토큰 위치 하나</text>
+
+    <path d="M360 934V974" stroke="#8492A8" stroke-width="5" marker-end="url(#lbmArrow)"/>
+    <rect x="34" y="991" width="652" height="402" rx="16" fill="#FFFFFF" stroke="#F0D6BF" stroke-width="2"/><rect x="34" y="991" width="652" height="9" rx="4" fill="#F08A3C"/>
+    <text x="66" y="1044" font-size="28" font-weight="800">3. 같은 W [4, 3] 곱하기</text>
+    <rect x="66" y="1080" width="256" height="230" rx="12" fill="#FFF5E9"/><text x="194" y="1120" text-anchor="middle" font-size="22" font-weight="800" fill="#D66C1F">가중치 W</text><text x="194" y="1164" text-anchor="middle" font-size="23">1  0  1</text><text x="194" y="1202" text-anchor="middle" font-size="23">0  1  1</text><text x="194" y="1240" text-anchor="middle" font-size="23">1  1  0</text><text x="194" y="1278" text-anchor="middle" font-size="23">0  1  0</text>
+    <text x="350" y="1206" text-anchor="middle" font-size="33" font-weight="800">=</text>
+    <rect x="382" y="1080" width="272" height="230" rx="12" fill="#EAFBF7"/><text x="518" y="1120" text-anchor="middle" font-size="22" font-weight="800" fill="#138A78">출력 Y [3, 3]</text><text x="518" y="1177" text-anchor="middle" font-size="24" fill="#2F6FED">A  3  3  1</text><text x="518" y="1227" text-anchor="middle" font-size="24" fill="#138A78">B  1  4  1</text><text x="518" y="1277" text-anchor="middle" font-size="24" fill="#D66C1F">C  2  2  3</text>
+    <text x="360" y="1354" text-anchor="middle" font-size="20" fill="#56647A">세 결과 행은 다시 A · B · C로 구분됩니다</text>
+
+    <rect x="34" y="1421" width="652" height="88" rx="14" fill="#15233D"/><text x="360" y="1457" text-anchor="middle" font-size="20" font-weight="800" fill="#FFFFFF">실제 모델은 H=4 대신 4,096처럼 넓습니다</text><text x="360" y="1487" text-anchor="middle" font-size="18" fill="#AFC0D8">Batch는 같은 W에 더 많은 행을 한꺼번에 보냅니다</text>
+  </g>
+  <defs><marker id="lbmArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10z" fill="#8492A8"/></marker></defs>
+</svg>

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941" role="img" aria-labelledby="bsgmTitle bsgmDesc">
+  <title id="bsgmTitle">Batch 크기에 따른 CUDA 연산과 GPU 메모리 변화</title>
+  <desc id="bsgmDesc">작은 Batch와 큰 Batch의 행렬 연산을 비교하고, 가중치는 고정되지만 Activation과 KV Cache는 증가하는 모습을 보여 줍니다.</desc>
+  <rect width="1672" height="941" fill="#F7F9FC"/>
+  <rect width="1672" height="12" fill="#F08A3C"/>
+  <defs><marker id="bsgmArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5 0 10z" fill="#8492A8"/></marker></defs>
+  <g font-family="Pretendard, 'Noto Sans KR', Arial, sans-serif" fill="#15233D">
+    <text x="74" y="78" font-size="40" font-weight="800">Batch를 키우면 연산은 커지고, 메모리 항목은 서로 다르게 변합니다</text>
+    <text x="74" y="122" font-size="24" fill="#66758B">같은 가중치로 더 많은 Token 위치를 계산하지만, Activation과 KV Cache에는 추가 공간이 필요합니다.</text>
+
+    <rect x="64" y="166" width="474" height="524" rx="18" fill="#FFFFFF" stroke="#D9E0EA" stroke-width="2"/>
+    <text x="104" y="219" font-size="28" font-weight="800">작은 Batch · N=1</text>
+    <text x="104" y="254" font-size="20" fill="#66758B">숫자 한 줄 × 가중치 행렬</text>
+    <g transform="translate(116 316)">
+      <rect x="0" y="42" width="54" height="54" rx="8" fill="#2F6FED"/><text x="27" y="77" text-anchor="middle" font-size="19" font-weight="800" fill="#FFFFFF">x</text>
+      <text x="86" y="78" font-size="28" font-weight="800">×</text>
+      <rect x="132" y="0" width="196" height="138" rx="12" fill="#15233D"/>
+      <path d="M181 0V138M230 0V138M279 0V138M132 46H328M132 92H328" stroke="#536078" stroke-width="2"/>
+      <text x="230" y="169" text-anchor="middle" font-size="18" font-weight="700">W · 32MiB</text>
+    </g>
+    <rect x="104" y="534" width="394" height="55" rx="11" fill="#FFF0E4"/>
+    <text x="301" y="569" text-anchor="middle" font-size="20" font-weight="800" fill="#D66C1F">작은 GEMV에 가까움</text>
+    <text x="301" y="630" text-anchor="middle" font-size="19" fill="#66758B">Kernel 실행 비용과 가중치 읽기 부담이</text>
+    <text x="301" y="660" text-anchor="middle" font-size="19" fill="#66758B">결과 하나에 집중됩니다</text>
+
+    <rect x="599" y="166" width="474" height="524" rx="18" fill="#FFFFFF" stroke="#C9D8F4" stroke-width="3"/>
+    <text x="639" y="219" font-size="28" font-weight="800" fill="#2F6FED">큰 Batch · N=8</text>
+    <text x="639" y="254" font-size="20" fill="#66758B">숫자 여덟 줄 × 같은 가중치</text>
+    <g transform="translate(642 302)">
+      <g fill="#2F6FED">
+        <rect x="0" y="0" width="92" height="22" rx="5"/><rect x="0" y="29" width="92" height="22" rx="5"/><rect x="0" y="58" width="92" height="22" rx="5"/><rect x="0" y="87" width="92" height="22" rx="5"/>
+        <rect x="0" y="116" width="92" height="22" rx="5"/><rect x="0" y="145" width="92" height="22" rx="5"/><rect x="0" y="174" width="92" height="22" rx="5"/><rect x="0" y="203" width="92" height="22" rx="5"/>
+      </g>
+      <text x="122" y="126" font-size="28" font-weight="800">×</text>
+      <rect x="166" y="44" width="196" height="138" rx="12" fill="#15233D"/>
+      <path d="M215 44V182M264 44V182M313 44V182M166 90H362M166 136H362" stroke="#536078" stroke-width="2"/>
+      <text x="264" y="213" text-anchor="middle" font-size="18" font-weight="700">같은 W · 32MiB</text>
+    </g>
+    <rect x="639" y="558" width="394" height="55" rx="11" fill="#E8F5F2"/>
+    <text x="836" y="593" text-anchor="middle" font-size="20" font-weight="800" fill="#138A78">더 큰 GEMM · 재사용 기회 증가</text>
+    <text x="836" y="649" text-anchor="middle" font-size="19" fill="#66758B">계산량은 8배지만 가중치 크기는 그대로</text>
+
+    <rect x="1134" y="166" width="474" height="524" rx="18" fill="#FFFFFF" stroke="#F0D6BF" stroke-width="3"/>
+    <text x="1174" y="219" font-size="28" font-weight="800">GPU 메모리</text>
+    <text x="1174" y="254" font-size="20" fill="#66758B">무엇이 고정되고 무엇이 늘어날까요?</text>
+    <text x="1174" y="315" font-size="21" font-weight="800">모델 가중치</text>
+    <rect x="1174" y="334" width="350" height="42" rx="9" fill="#15233D"/><text x="1349" y="362" text-anchor="middle" font-size="18" font-weight="800" fill="#FFFFFF">Batch와 무관하게 거의 고정</text>
+    <text x="1174" y="426" font-size="21" font-weight="800">Activation · Workspace</text>
+    <rect x="1174" y="445" width="180" height="42" rx="9" fill="#2F6FED"/><rect x="1366" y="445" width="158" height="42" rx="9" fill="#AFC7F7"/>
+    <text x="1349" y="473" text-anchor="middle" font-size="18" font-weight="800">Batched Token과 함께 증가</text>
+    <text x="1174" y="537" font-size="21" font-weight="800">KV Cache</text>
+    <rect x="1174" y="556" width="108" height="42" rx="9" fill="#138A78"/><rect x="1294" y="556" width="108" height="42" rx="9" fill="#49AC9C"/><rect x="1414" y="556" width="110" height="42" rx="9" fill="#8CD0C4"/>
+    <text x="1349" y="633" text-anchor="middle" font-size="18" fill="#66758B">활성 Sequence 수 × 누적 길이</text>
+
+    <path d="M300 724H1372" stroke="#8492A8" stroke-width="4" marker-end="url(#bsgmArrow)"/>
+    <text x="300" y="760" font-size="19" font-weight="700" fill="#66758B">Batch 작음</text>
+    <text x="1372" y="760" text-anchor="end" font-size="19" font-weight="700" fill="#66758B">Batch 큼</text>
+    <rect x="184" y="795" width="1304" height="82" rx="16" fill="#15233D"/>
+    <text x="836" y="828" text-anchor="middle" font-size="21" font-weight="800" fill="#FFFFFF">초기: 연산 효율과 Throughput 증가</text>
+    <text x="836" y="857" text-anchor="middle" font-size="20" fill="#D9E0EA">이후: 한 반복 시간과 메모리 압력은 커지고, 처리량 증가는 둔화될 수 있음</text>
+  </g>
+</svg>
