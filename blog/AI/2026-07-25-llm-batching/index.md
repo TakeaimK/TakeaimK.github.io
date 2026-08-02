@@ -623,12 +623,8 @@ curl -s http://127.0.0.1:9000/metrics \
 
 여기서 Batching 다음의 질문이 나옵니다.
 
-```text
-이번 반복에 어떤 Sequence를 넣을지
-정했다면,
-각 Sequence의 KV Cache는
-GPU 메모리 어디에 어떻게 나누어 둘까요?
-```
+> 이번 반복에 어떤 Sequence를 넣을지 정했다면,<br />
+> 각 Sequence의 KV Cache는 GPU 메모리 어디에 어떻게 나누어 둘까요?
 
 다음 글에서 다룰 **PagedAttention**은 KV Cache를 고정 크기 Block으로 나누고, 물리적으로 이어지지 않은 공간도 한 Sequence의 Cache처럼 사용할 수 있게 관리합니다. 토큰 하나의 계산량을 없애는 기법이라기보다, KV Cache를 배치할 때 생기는 예약 낭비와 파편화를 줄여 더 많은 Sequence가 Batch에 들어갈 여지를 만드는 방식입니다.
 
