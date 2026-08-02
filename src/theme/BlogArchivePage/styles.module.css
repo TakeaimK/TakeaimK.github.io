@@ -1,0 +1,108 @@
+.page {
+  background: var(--jini-page);
+}
+
+.container {
+  width: min(960px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 3.5rem 0 6rem;
+}
+
+.header {
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid var(--jini-border-soft);
+}
+
+.header h1 {
+  margin: 0 0 0.6rem;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  letter-spacing: -0.035em;
+}
+
+.header p {
+  margin: 0;
+  color: var(--jini-muted-strong);
+}
+
+.archive {
+  display: grid;
+  gap: 3.5rem;
+  padding-top: 3rem;
+}
+
+.yearSection {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 2rem;
+}
+
+.yearSection h2 {
+  position: sticky;
+  top: calc(var(--ifm-navbar-height) + 1rem);
+  align-self: start;
+  margin: 0;
+  color: var(--jini-muted);
+  font-size: 1.5rem;
+}
+
+.yearSection ol {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--jini-border);
+  list-style: none;
+}
+
+.yearSection li {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr) 4rem;
+  gap: 1rem;
+  align-items: center;
+  min-height: 74px;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--jini-border-soft);
+}
+
+.yearSection time,
+.yearSection li > span {
+  color: var(--jini-muted);
+  font-size: 0.76rem;
+}
+
+.yearSection a {
+  color: var(--ifm-font-color-base);
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.yearSection a:hover {
+  color: var(--ifm-color-primary);
+  text-decoration: none;
+}
+
+.yearSection li > span {
+  justify-self: end;
+}
+
+@media (max-width: 600px) {
+  .container {
+    width: calc(100% - 1.25rem);
+    padding-top: 2.5rem;
+  }
+
+  .yearSection {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .yearSection h2 {
+    position: static;
+  }
+
+  .yearSection li {
+    grid-template-columns: 4.2rem minmax(0, 1fr);
+  }
+
+  .yearSection li > span {
+    display: none;
+  }
+}

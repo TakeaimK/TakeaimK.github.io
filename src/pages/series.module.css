@@ -1,0 +1,135 @@
+.page {
+  background: var(--jini-page);
+}
+
+.container {
+  width: min(960px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 3.5rem 0 6rem;
+}
+
+.header {
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--jini-border);
+}
+
+.header h1 {
+  margin: 0 0 0.65rem;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  letter-spacing: -0.035em;
+}
+
+.header p {
+  max-width: 680px;
+  margin: 0;
+  color: var(--jini-muted-strong);
+  line-height: 1.7;
+}
+
+.jumpNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.2rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--jini-border);
+}
+
+.jumpNav a {
+  border-bottom: 1px solid transparent;
+  color: var(--jini-muted-strong);
+  font-size: 0.82rem;
+}
+
+.jumpNav a:hover {
+  border-color: var(--ifm-color-primary);
+  color: var(--ifm-color-primary);
+  text-decoration: none;
+}
+
+.seriesList {
+  display: grid;
+  gap: 4.5rem;
+  padding-top: 4rem;
+}
+
+.seriesSection {
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 1.5rem);
+}
+
+.seriesIntro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--jini-border);
+}
+
+.seriesIntro > span {
+  grid-column: 1;
+  color: var(--jini-muted);
+  font-size: 0.75rem;
+}
+
+.seriesIntro h2 {
+  grid-column: 1;
+  margin: 0.35rem 0 0.45rem;
+  font-size: clamp(1.45rem, 3vw, 1.9rem);
+  letter-spacing: -0.03em;
+}
+
+.seriesIntro p {
+  grid-column: 1;
+  max-width: 670px;
+  margin: 0;
+  color: var(--jini-muted);
+  font-size: 0.9rem;
+}
+
+.seriesIntro strong {
+  grid-column: 2;
+  grid-row: 1 / 4;
+  align-self: end;
+  color: var(--jini-muted-strong);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.postGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.postGrid li {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  min-width: 0;
+}
+
+.order {
+  padding-top: 1.55rem;
+  color: var(--jini-muted);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 600px) {
+  .container {
+    width: calc(100% - 1.25rem);
+    padding-top: 2.5rem;
+  }
+
+  .seriesList {
+    gap: 3.5rem;
+    padding-top: 3rem;
+  }
+
+  .postGrid li {
+    grid-template-columns: 2rem minmax(0, 1fr);
+  }
+
+  .order {
+    padding-top: 1.35rem;
+  }
+}

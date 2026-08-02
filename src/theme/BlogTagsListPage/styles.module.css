@@ -1,0 +1,33 @@
+.page {
+  background: var(--jini-page);
+}
+
+.container {
+  width: min(960px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 3.5rem 0 6rem;
+}
+
+.header {
+  margin-bottom: 2.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--jini-border-soft);
+}
+
+.header h1 {
+  margin: 0 0 0.6rem;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  letter-spacing: -0.035em;
+}
+
+.header p {
+  margin: 0;
+  color: var(--jini-muted-strong);
+}
+
+@media (max-width: 600px) {
+  .container {
+    width: calc(100% - 1.25rem);
+    padding-top: 2.5rem;
+  }
+}

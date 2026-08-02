@@ -14,7 +14,7 @@ import { themes as prismThemes } from "prism-react-renderer";
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: "Jini's Blog",
-  tagline: "써먹을 수 있는 기술을 추구합니다.",
+  tagline: "직접 구축하고 확인한 기술 기록",
   favicon: "img/favicon.ico",
 
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
@@ -52,9 +52,11 @@ const config = {
   // useful metadata like html lang. For example, if your site is Chinese, you
   // may want to replace "en" with "zh-Hans".
   i18n: {
-    defaultLocale: "en",
-    locales: ["en"],
+    defaultLocale: "ko",
+    locales: ["ko"],
   },
+
+  plugins: ["./plugins/blog-catalog/index.js"],
 
   presets: [
     [
@@ -63,29 +65,27 @@ const config = {
       ({
         docs: {
           sidebarPath: "./sidebars.js",
-          // Please change this to your repo.
-          // Remove this to remove the "edit this page" links.
           remarkPlugins: [remarkMath],
           rehypePlugins: [rehypeKatex],
-          editUrl:
-            "https://github.com/facebook/docusaurus/tree/main/packages/create-docusaurus/templates/shared/",
         },
         blog: {
           routeBasePath: "/", // 블로그를 메인 페이지로 설정
           showReadingTime: true,
+          postsPerPage: 6,
+          blogSidebarTitle: "최근 글",
+          processBlogPosts: async ({blogPosts}) =>
+            blogPosts.filter(
+              ({metadata}) => Object.keys(metadata.frontMatter ?? {}).length > 0,
+            ),
           remarkPlugins: [remarkMath],
           rehypePlugins: [rehypeKatex],
           feedOptions: {
             type: ["rss", "atom"],
             xslt: true,
           },
-          // Please change this to your repo.
-          // Remove this to remove the "edit this page" links.
-          editUrl:
-            "https://github.com/facebook/docusaurus/tree/main/packages/create-docusaurus/templates/shared/",
           // Useful options to enforce blogging best practices
           onInlineTags: "warn",
-      onInlineAuthors: "warn",
+          onInlineAuthors: "warn",
           onUntruncatedBlogPosts: "warn",
         },
         gtag: {
@@ -110,98 +110,42 @@ const config = {
       navbar: {
         title: "Jini's Blog",
         logo: {
-          alt: "My Site Logo",
+          alt: "Jini's Blog logo",
           src: "img/ai-star.png",
         },
         items: [
-          // 1. AI 탭 (AI 태그 목록으로 이동)
           {
-            to: "/tags/ai",
-            label: "AI",
+            type: "dropdown",
+            label: "카테고리",
+            position: "left",
+            items: [
+              {to: "/tags/ai", label: "AI · LLM"},
+              {to: "/tags/cloud", label: "Cloud · MLOps"},
+              {to: "/tags/infra", label: "Infra · DevOps"},
+              {to: "/tags/python", label: "Python · Tools"},
+            ],
+          },
+          {
+            to: "/series",
+            label: "시리즈",
             position: "left",
           },
-          // 2. Cloud 탭
           {
-            to: "/tags/cloud",
-            label: "Cloud",
+            to: "/archive",
+            label: "전체 글",
             position: "left",
           },
-          // 3. Infra 탭
           {
-            to: '/tags/infra', 
-            label: 'Infra',
-            position: 'left'
-          },
-          // 4. Serving 탭
-          {
-            to: '/tags/serving',
-            label: 'Serving',
-            position: 'left'
-          },
-          // 5. Python 탭
-          {
-            to: '/tags/python',
-            label: 'Python',
-            position: 'left'
-          },
-          // 6. Daily 탭
-          // {
-          //   to: '/tags/daily',
-          //   label: 'Daily',
-          //   position: 'left'
-          // },
-          // (선택) 전체 글 보기 탭을 맨 뒤에 두거나 뺄 수 있습니다.
-          {
-            to: "/",
-            label: "All Posts",
+            to: "/search",
+            label: "검색",
             position: "right",
           },
         ],
       },
       footer: {
         style: "dark",
-        links: [
-          {
-            title: "Docs",
-            items: [
-              {
-                label: "Tutorial",
-                to: "/docs/intro",
-              },
-            ],
-          },
-          {
-            title: "Community",
-            items: [
-              {
-                label: "Stack Overflow",
-                href: "https://stackoverflow.com/questions/tagged/docusaurus",
-              },
-              {
-                label: "Discord",
-                href: "https://discordapp.com/invite/docusaurus",
-              },
-              {
-                label: "X",
-                href: "https://x.com/docusaurus",
-              },
-            ],
-          },
-          {
-            title: "More",
-            items: [
-              {
-                label: "Blog",
-                to: "/",
-              },
-              {
-                label: "GitHub",
-                href: "https://github.com/facebook/docusaurus",
-              },
-            ],
-          },
-        ],
-        copyright: `Copyright © ${new Date().getFullYear()} My Project, Inc. Built with Docusaurus.`,
+        links: [],
+        copyright: `© ${new Date().getFullYear()} Jini's Blog`,
       },
       prism: {
         theme: prismThemes.github,

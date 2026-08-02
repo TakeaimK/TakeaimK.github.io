@@ -1,30 +1,183 @@
-/**
- * Any CSS included here will be global. The classic template
- * bundles Infima by default. Infima is a CSS framework designed to
- * work well for content-centric websites.
- */
-
-/* You can override the default Infima variables here. */
 :root {
-  --ifm-color-primary: #2e8555;
-  --ifm-color-primary-dark: #29784c;
-  --ifm-color-primary-darker: #277148;
-  --ifm-color-primary-darkest: #205d3b;
-  --ifm-color-primary-light: #33925d;
-  --ifm-color-primary-lighter: #359962;
-  --ifm-color-primary-lightest: #3cad6e;
-  --ifm-code-font-size: 95%;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+  --ifm-color-primary: #356bc4;
+  --ifm-color-primary-dark: #2f60b0;
+  --ifm-color-primary-darker: #2c5aa6;
+  --ifm-color-primary-darkest: #244a89;
+  --ifm-color-primary-light: #4c7bc9;
+  --ifm-color-primary-lighter: #5884ce;
+  --ifm-color-primary-lightest: #779bd9;
+  --ifm-code-font-size: 94%;
+  --ifm-font-family-base:
+    "Pretendard Variable", Pretendard, "Noto Sans KR", "Apple SD Gothic Neo",
+    "Segoe UI", sans-serif;
+  --ifm-heading-font-family: var(--ifm-font-family-base);
+  --ifm-heading-font-weight: 760;
+  --ifm-navbar-height: 4.25rem;
+  --docusaurus-highlighted-code-line-bg: rgba(53, 107, 196, 0.1);
+
+  --jini-page: #ffffff;
+  --jini-surface: #ffffff;
+  --jini-surface-soft: #f5f6f7;
+  --jini-border: #d9dde2;
+  --jini-border-soft: #e8eaed;
+  --jini-muted: #737b86;
+  --jini-muted-strong: #505963;
+  --jini-shadow-sm: none;
+  --jini-shadow-md: none;
+  --jini-shadow-lg: 0 12px 30px rgba(22, 29, 37, 0.12);
 }
 
-/* For readability concerns, you should choose a lighter palette in dark mode. */
-[data-theme='dark'] {
-  --ifm-color-primary: #25c2a0;
-  --ifm-color-primary-dark: #21af90;
-  --ifm-color-primary-darker: #1fa588;
-  --ifm-color-primary-darkest: #1a8870;
-  --ifm-color-primary-light: #29d5b0;
-  --ifm-color-primary-lighter: #32d8b4;
-  --ifm-color-primary-lightest: #4fddbf;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+[data-theme="dark"] {
+  --ifm-color-primary: #8ab4f8;
+  --ifm-color-primary-dark: #6fa2f6;
+  --ifm-color-primary-darker: #6199f5;
+  --ifm-color-primary-darkest: #397ff2;
+  --ifm-color-primary-light: #a5c6fa;
+  --ifm-color-primary-lighter: #b3cffb;
+  --ifm-color-primary-lightest: #dce9fd;
+  --docusaurus-highlighted-code-line-bg: rgba(138, 180, 248, 0.14);
+
+  --jini-page: #111315;
+  --jini-surface: #111315;
+  --jini-surface-soft: #1b1e22;
+  --jini-border: #343940;
+  --jini-border-soft: #282d33;
+  --jini-muted: #929fb0;
+  --jini-muted-strong: #b2bdca;
+  --jini-shadow-sm: none;
+  --jini-shadow-md: none;
+  --jini-shadow-lg: 0 12px 30px rgba(0, 0, 0, 0.3);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--jini-page);
+  letter-spacing: -0.008em;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+  white-space: nowrap;
+}
+
+.navbar {
+  border-bottom: 1px solid var(--jini-border-soft);
+  background: var(--jini-surface);
+  box-shadow: none;
+}
+
+.navbar__inner {
+  width: min(1220px, 100%);
+  margin: 0 auto;
+}
+
+.navbar__brand {
+  margin-right: 1.5rem;
+}
+
+.navbar__logo {
+  height: 2.15rem;
+}
+
+.navbar__title {
+  font-size: 1rem;
+  letter-spacing: -0.03em;
+}
+
+.navbar__link {
+  color: var(--jini-muted-strong);
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+
+.navbar__link:hover,
+.navbar__link--active {
+  color: var(--ifm-color-primary);
+}
+
+.dropdown__menu {
+  min-width: 12.5rem;
+  padding: 0.45rem;
+  border: 1px solid var(--jini-border);
+  border-radius: 4px;
+  background: var(--jini-surface);
+  box-shadow: var(--jini-shadow-lg);
+}
+
+.dropdown__link {
+  border-radius: 2px;
+  font-size: 0.86rem;
+}
+
+.dropdown__link:hover,
+.dropdown__link--active {
+  background: var(--jini-surface-soft);
+  color: var(--ifm-color-primary);
+}
+
+.footer--dark {
+  --ifm-footer-background-color: #171b22;
+  padding: 1.4rem 0;
+  border-top: 1px solid #282f39;
+}
+
+.footer__copyright {
+  color: #9aa5b4;
+  font-size: 0.78rem;
+}
+
+.pagination-nav__link {
+  border-color: var(--jini-border);
+  border-radius: 4px;
+  background: var(--jini-surface);
+}
+
+.pagination-nav__link:hover {
+  border-color: var(--ifm-color-primary);
+}
+
+.blog-post-page .container.margin-vert--lg {
+  margin-top: 2.5rem !important;
+}
+
+.blog-post-page article header h1 {
+  letter-spacing: -0.035em;
+}
+
+.blog-post-page article,
+.blog-post-page .theme-doc-markdown {
+  line-height: 1.85;
+}
+
+.blog-post-page aside {
+  font-size: 0.86rem;
+}
+
+.blog-post-page .giscus,
+.blog-post-page .giscus-frame {
+  width: 100%;
+}
+
+@media (max-width: 996px) {
+  .navbar-sidebar {
+    background: var(--jini-surface);
+  }
+
+  .navbar-sidebar__brand {
+    border-bottom: 1px solid var(--jini-border-soft);
+    box-shadow: none;
+  }
+
+  .menu__link {
+    border-radius: 3px;
+  }
 }
