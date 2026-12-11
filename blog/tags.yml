@@ -167,3 +167,18 @@ line:
   label: LINE
   permalink: /line
   description: LINE related posts
+
+basalt:
+  label: Basalt
+  permalink: /basalt
+  description: Basalt Blackwell NVFP4 LLM serving engine
+
+llama-swap:
+  label: llama-swap
+  permalink: /llama-swap
+  description: Multi-engine LLM proxy and dashboard
+
+opencode:
+  label: OpenCode
+  permalink: /opencode
+  description: OpenCode local coding agent integration

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" width="920" height="380" role="img" aria-label="llama-swap 3대 엔진 통합 컨트롤 타워 아키텍처">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1.5; }
+      .title { font-family: 'Pretendard', 'Malgun Gothic', -apple-system, sans-serif; font-size: 17px; font-weight: 700; fill: #0f172a; }
+      .sub { font-family: 'Pretendard', 'Malgun Gothic', -apple-system, sans-serif; font-size: 12px; fill: #64748b; }
+      .box-title { font-family: 'Pretendard', 'Malgun Gothic', -apple-system, sans-serif; font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .box-desc { font-family: 'Pretendard', 'Malgun Gothic', -apple-system, sans-serif; font-size: 11.5px; fill: #475569; }
+      .badge { font-family: 'Pretendard', 'Malgun Gothic', -apple-system, sans-serif; font-size: 11px; font-weight: 700; }
+      .edge-label { font-family: 'Pretendard', 'Malgun Gothic', -apple-system, sans-serif; font-size: 11px; font-weight: 600; fill: #475569; }
+    </style>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="912" height="372" rx="14" class="bg"/>
+  <text x="34" y="38" class="title">llama-swap 3대 엔진 통합 컨트롤 타워 구조</text>
+  <text x="34" y="58" class="sub">에이전트는 단일 엔드포인트(:18080/v1)와 단일 모델명만 바라보고, 대시보드에서 클릭 한 번으로 엔진을 배타 전환합니다.</text>
+
+  <!-- Left box: Local Agents -->
+  <rect x="34" y="135" width="205" height="125" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.8"/>
+  <rect x="48" y="148" width="84" height="22" rx="6" fill="#e2e8f0"/>
+  <text x="90" y="163" text-anchor="middle" class="badge" fill="#334155">CLIENTS</text>
+  <text x="48" y="192" class="box-title">로컬 코딩 에이전트</text>
+  <text x="48" y="213" class="box-desc">OpenCode / Unsloth / Hermes</text>
+  <text x="48" y="232" class="box-desc" font-weight="600">model: Qwen/Qwen4-35B-A3B</text>
+  <text x="48" y="249" class="box-desc">URL: 127.0.0.1:18080/v1</text>
+
+  <!-- Center box: llama-swap -->
+  <rect x="315" y="110" width="230" height="175" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <rect x="331" y="124" width="118" height="22" rx="6" fill="#ede9fe"/>
+  <text x="390" y="139" text-anchor="middle" class="badge" fill="#6d28d9">CONTROL TOWER</text>
+  <text x="331" y="168" class="box-title">llama-swap v280</text>
+  <text x="331" y="189" class="box-desc">통합 UI: 127.0.0.1:18080/ui</text>
+  <text x="331" y="208" class="box-desc">Warm Selector 자동 라우팅</text>
+  <text x="331" y="227" class="box-desc">API Key 인증 / 핫 리로드</text>
+  <text x="331" y="246" class="box-desc">VRAM 자동 배타 언로드</text>
+  <text x="331" y="265" class="box-desc">activity.sqlite 메트릭 기록</text>
+
+  <!-- Right boxes: 3 Engines -->
+  <!-- Engine 1: Basalt -->
+  <rect x="645" y="78" width="242" height="86" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="2.2"/>
+  <rect x="659" y="89" width="88" height="20" rx="5" fill="#10b981"/>
+  <text x="703" y="103" text-anchor="middle" class="badge" fill="#ffffff">기본 1순위</text>
+  <text x="756" y="103" class="badge" fill="#047857">:18081</text>
+  <text x="659" y="127" class="box-title">Basalt v0.7.2 (NVFP4)</text>
+  <text x="659" y="146" class="box-desc">1M + Vision + int8 KV + MTP + ScriptGuard</text>
+
+  <!-- Engine 2: llama-server -->
+  <rect x="645" y="178" width="242" height="80" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8"/>
+  <rect x="659" y="189" width="76" height="20" rx="5" fill="#dbeafe"/>
+  <text x="697" y="203" text-anchor="middle" class="badge" fill="#1d4ed8">전환용</text>
+  <text x="744" y="203" class="badge" fill="#1d4ed8">:18082</text>
+  <text x="659" y="225" class="box-title">llama-server (GGUF)</text>
+  <text x="659" y="243" class="box-desc">Unsloth UD-Q4_K_XL (256K MTP / 1M)</text>
+
+  <!-- Engine 3: LM Studio -->
+  <rect x="645" y="272" width="242" height="80" rx="12" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.8"/>
+  <rect x="659" y="283" width="76" height="20" rx="5" fill="#fef3c7"/>
+  <text x="697" y="297" text-anchor="middle" class="badge" fill="#b45309">전환용</text>
+  <text x="744" y="297" class="badge" fill="#b45309">:18234</text>
+  <text x="659" y="319" class="box-title">LM Studio (lms 래퍼)</text>
+  <text x="659" y="337" class="box-desc">1M 튜닝 프리셋 자동 로드 및 언로드</text>
+
+  <!-- Arrows -->
+  <line x1="239" y1="197" x2="311" y2="197" stroke="#64748b" stroke-width="2.2" marker-end="url(#arrow-slate)"/>
+  <text x="275" y="188" text-anchor="middle" class="edge-label">HTTP /v1</text>
+
+  <path d="M 545 162 C 585 162, 595 121, 641 121" fill="none" stroke="#10b981" stroke-width="2.6" marker-end="url(#arrow-green)"/>
+  <text x="592" y="114" text-anchor="middle" class="edge-label" fill="#059669">자동 기동</text>
+
+  <line x1="545" y1="215" x2="641" y2="215" stroke="#3b82f6" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow-blue)"/>
+  <text x="593" y="207" text-anchor="middle" class="edge-label" fill="#2563eb">배타 전환</text>
+
+  <path d="M 545 248 C 585 248, 595 312, 641 312" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow-amber)"/>
+  <text x="592" y="303" text-anchor="middle" class="edge-label" fill="#d97706">배타 전환</text>
+</svg>

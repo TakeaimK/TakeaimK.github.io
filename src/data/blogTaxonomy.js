@@ -62,6 +62,14 @@ export const SERIES = [
     match: {tag: "OpenClaw"},
     accent: "blue",
   },
+  {
+    id: "local-llm-infra",
+    label: "로컬 LLM 구축기",
+    eyebrow: "구축 시리즈",
+    description: "개인 PC에서 Qwen4-35B-A3B 초고속 서빙과 통합 대시보드, 외부 API 연동까지 직접 구축합니다.",
+    match: {titlePrefix: "[로컬 LLM 구축기"},
+    accent: "teal",
+  },
 ];
 
 export function getCategory(categoryId) {
