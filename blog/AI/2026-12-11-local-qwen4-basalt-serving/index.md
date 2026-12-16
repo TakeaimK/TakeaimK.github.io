@@ -1,6 +1,6 @@
 ---
 slug: local-qwen4-basalt-serving
-title: "[로컬 LLM 구축기 #1] RTX 5060 Ti 16GB에서 Qwen4-35B-A3B 1M 컨텍스트와 200 tok/s 서빙, 3대 엔진 통합 대시보드 구축"
+title: "[AI] RTX 5060 Ti 16GB에서 Qwen4-35B-A3B 1M 컨텍스트와 200 tok/s 서빙, 3대 엔진 통합 대시보드 구축"
 authors: [me]
 tags: [ai, llm, serving, qwen, multimodal, gpu, nvidia, basalt, llama-swap, opencode]
 date: 2026-12-11
@@ -14,10 +14,6 @@ date: 2026-12-11
 이 글은 `RTX 5060 Ti 16GB` (Blackwell) 단일 GPU 환경에서 `Qwen/Qwen4-35B-A3B` (35B MoE, 활성 3B, 1M 컨텍스트, 멀티모달) 모델을 가장 빠르고 품질 손실 없이 서빙하는 최적해를 찾고 어느 PC에서든 이 글만 보고 그대로 재현할 수 있도록 정리한 기록입니다.
 
 <!--truncate-->
-
-> **시리즈 안내: 내 PC로 만드는 프라이빗 코딩 에이전트 LLM 인프라**
-> - **1편 (현재 글)**: 로컬 PC에서 `Qwen4-35B-A3B`를 1M 컨텍스트와 초고속으로 서빙하기 (엔진별 튜닝 파라미터, 실측 벤치마크, 품질 검증, 3대 엔진 통합 대시보드, 에이전트 연동, 트러블슈팅)
-> - **2편 (예정)**: 구축한 로컬 통합 API(`llama-swap`)를 외부 네트워크에서도 안전하게 연동하기 (API Key 인증, Cloudflare Tunnel / Tailscale, 보안 아키텍처)
 
 ---
 
@@ -470,12 +466,8 @@ Qwen4-35B-A3B의 네이티브 추론 단계(`xhigh` / `high` / `low` / `off`), 1
 
 ---
 
-## 5. 마치며 & 다음 편 예고 (Conclusion)
+## 5. 마치며 (Conclusion)
 
-16GB VRAM 단일 GPU 환경에서도 Blackwell NVFP4 + Basalt + `llama-swap` 조합으로 1M 컨텍스트와 멀티모달, 150~200 tok/s 수준의 로컬 에이전트 인프라를 꾸렸습니다. 집 PC 앞에서는 API 과금 걱정 없이 OpenCode와 Unsloth Studio로 대형 코드베이스를 바로 다룰 수 있습니다.
+16GB VRAM 단일 GPU 환경에서도 Blackwell NVFP4, Basalt, `llama-swap` 조합으로 1M 컨텍스트와 멀티모달, 150~200 tok/s 수준의 로컬 에이전트 인프라를 꾸렸습니다. `llama-swap` 대시보드 하나로 Basalt, `llama-server`, LM Studio를 필요에 따라 바로 전환할 수 있고 OpenCode와 Unsloth Studio 같은 로컬 에이전트도 단일 엔드포인트(`127.0.0.1:18080/v1`)에 묶어 API 과금 걱정 없이 대형 코드베이스를 다룰 수 있게 되었습니다.
 
-로컬 환경이 자리 잡으니 다음 목표가 자연스럽게 보입니다.
-
-> "집에 있는 이 로컬 서빙 서버(`127.0.0.1:18080/v1`)를 카페의 노트북이나 외부 환경에서도 안전하게 붙여서 쓸 수 없을까?"
-
-다음 시리즈 2편에서는 `llama-swap`에 내장된 API Key 인증을 활용해 집 공유기 포트포워딩 없이 외부에서 로컬 LLM API에 안전하게 접속하는 방법(Cloudflare Tunnel + 경로별 보안 정책 vs Tailscale/`tailcat` 프라이빗 VPN, `/ui` 관리 페이지 외부 차단, HTTPS 인증서 및 레이트 리밋 구성 등)을 직접 테스트하고 정리해 보겠습니다.
+다른 PC에서 다시 환경을 꾸릴 때도 위 디렉터리 구조와 튜닝 기준표, 트러블슈팅 체크리스트 순서대로 따라가면 동일한 성능을 빠르게 재현할 수 있습니다.
